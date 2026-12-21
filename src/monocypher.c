@@ -907,7 +907,7 @@ void crypto_argon2_final(const crypto_argon2_ctx *ctx, u8 *hash)
 
 	// Wipe work area
 	volatile u64*p = (u64*)ctx->work_area;
-	ZERO(p, 128 * ctx->config.nb_blocks);
+	ZERO(p, (size_t)128 * ctx->config.nb_blocks);
 
 	// Hash the very last block with H' into the output hash
 	extended_hash(hash, ctx->hash_size, final_block, 1024);
